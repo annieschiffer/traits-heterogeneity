@@ -17,10 +17,14 @@ SS.clim.data <- read.csv("./../clean_data/fig1_SS_climate.csv")
 
 ##### Fig 1: climate variables, SGH proof -----------
 
+# change temp from F to C
+clim.cov$MAT <- clim.cov$MAT-273.15
+SS.clim.data$MAT <- SS.clim.data$MAT-273.15
+
 fig1 <- ggplot()+
-  geom_point(data=clim.cov,aes(x=MAP,y=MAT.F,size = avg.cover),alpha=0.2)+
-  geom_point(data=SS.clim.data, aes(x=MAP,y=MAT.F,fill=elevation),size=6,color="black",shape=23)+
-  labs(x="Mean Daily Precipitation (mm)",y="Mean Daily Temperature (F)",fill="Site\nelevation",
+  geom_point(data=clim.cov,aes(x=MAP,y=MAT,size = avg.cover),alpha=0.2)+
+  geom_point(data=SS.clim.data, aes(x=MAP,y=MAT,fill=elevation),size=6,color="black",shape=23)+
+  labs(x="Mean Daily Precipitation (mm)",y="Mean Daily Temperature (C)",fill="Site\nelevation",
        size="Cheatgrass\n% cover")+
   theme_minimal()+
   scale_fill_manual(limits = c("high","low"),values=brewer.pal(11,"PuOr")[c(3,4)])+
@@ -114,6 +118,11 @@ ggsave(fig4, file=paste0("./../outputs/", Sys.Date(),"/fig4.jpeg"),height=5,widt
 
 ### Soil conditions across elevation and patches
 
+# change soil temp data to C
+gdata$mean.season.temp <- (gdata$mean.season.temp - 32) * (5/9)
+gdata$min.season.temp <- (gdata$min.season.temp - 32) * (5/9)
+gdata$max.season.temp <- (gdata$max.season.temp - 32) * (5/9)
+
 # calculate moisture differences
 low.sm <- mean(gdata$mean.season.VWC[gdata$elevation=="low"])
 high.sm <- mean(gdata$mean.season.VWC[gdata$elevation=="high"])
@@ -149,7 +158,6 @@ shrub.date <- mean(snowmelt.dates$snowmelt[snowmelt.dates$patch=="shrub"])
 # formatting soil moisture and temperature data to plot
 moisture.data <- pivot_longer(data=gdata,cols = c("mean.season.VWC","min.season.VWC","max.season.VWC"),names_to = "anomoly",values_to = "percent_VWC")
 temp.data <- pivot_longer(data=gdata,cols = c("mean.season.temp","min.season.temp","max.season.temp"),names_to = "anomoly",values_to = "degrees_C")
-temp.data$degrees_C <- (temp.data$degrees_C - 32) * (5/9)
 
 # plot soil moisture
 moisture.plot <- ggplot(moisture.data,aes(x=as.factor(elevation),y=percent_VWC,fill=as.factor(patch)))+
