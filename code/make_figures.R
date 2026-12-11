@@ -63,7 +63,7 @@ fig2 <- ggplot(gdata.sum,aes(x=patch,y=prop.emerg,fill=as.factor(subplot)))+
   geom_bar(stat = "identity",position = position_dodge())+
   scale_fill_manual(limits=c("C","R"),labels=c("present","absent"),values = brewer.pal(11,"PuOr")[c(9,4)])+
   theme_minimal()+
-  labs(y="Proportion established",fill="Competition",)+
+  labs(y="Proportion established",fill="Annual neighbors")+
   theme(axis.title.x = element_blank(),axis.title.y = element_text(size=15),axis.text.x = element_text(size=15),axis.text.y = element_text(size=12),
         legend.title = element_text(size=15),legend.text = element_text(size=12),strip.text = element_text(size=15))
 fig2
@@ -79,6 +79,8 @@ fig3 <- ggplot() +
   scale_shape_manual(values=c(2,19))+
   scale_color_manual(values=brewer.pal(11,"PuOr")[c(3,10)])+
   labs(color="Elevation")+
+  xlim(-5,5)+
+  ylim(-5,5)+
   theme(legend.title = element_text(size=15),legend.text = element_text(size=12),axis.title=element_text(size=15))
 fig3
 
@@ -97,7 +99,7 @@ fig4 <- ggplot(rsum,aes(x=patch,y=log(SRL),fill=subplot)) +
   scale_fill_manual(limits=c("C","R"),
                     labels=c("present","absent"),
                     values=brewer.pal(11,"PuOr")[c(2,8)])+
-  labs(fill="Competition")+
+  labs(fill="Annual neighbors")+
   theme_classic()+
   theme(axis.title.x = element_blank(),legend.title = element_text(size=15),axis.title.y = element_text(size=15),
         axis.text.x = element_text(size=15),axis.text.y=element_text(size=12),legend.text = element_text(size=12))+
